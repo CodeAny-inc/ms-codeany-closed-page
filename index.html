@@ -426,8 +426,7 @@
                         onu mümkün qədər tez bərpa etmək üçün işləyir.
                     </p>
                     <div class="eta">
-                        <span class="eta-label">Bərpa tarixi:</span>Sabah — Cümə,
-                        18 sentyabr
+                        <span class="eta-label">Bərpa:</span>Tezliklə
                     </div>
                     <br />
                     <a class="btn" href="https://support.codeany.org/"
@@ -439,10 +438,6 @@
                         <li>
                             Bəzi texniki xidmətlər və funksiyalar müvəqqəti
                             olaraq əlçatmaz ola bilər.
-                        </li>
-                        <li>
-                            Hesabınız və məlumatlarınız bu müddət ərzində tam
-                            təhlükəsizdir.
                         </li>
                         <li>
                             Giriş bərpa olunduqda sizə heç bir fəaliyyət tələb
@@ -468,7 +463,7 @@
                     </p>
                     <div class="eta">
                         <span class="eta-label">Expected recovery:</span
-                        >Tomorrow — Friday, Sep 18
+                        >Soon
                     </div>
                     <br />
                     <a class="btn" href="https://support.codeany.org/"
@@ -480,10 +475,6 @@
                         <li>
                             Some technical services and platform features may be
                             temporarily inaccessible.
-                        </li>
-                        <li>
-                            Your existing account and data remain completely
-                            safe.
                         </li>
                         <li>
                             No action is required from you — access will be
@@ -508,7 +499,7 @@
                     </p>
                     <div class="eta">
                         <span class="eta-label">Ожидаемое восстановление:</span
-                        >Завтра — пятница, 18 сентября
+                        >Скоро
                     </div>
                     <br />
                     <a class="btn" href="https://support.codeany.org/"
@@ -521,7 +512,6 @@
                             Некоторые сервисы и функции платформы могут быть
                             временно недоступны.
                         </li>
-                        <li>Ваш аккаунт и данные в полной безопасности.</li>
                         <li>
                             Никаких действий не требуется — доступ восстановится
                             автоматически.
@@ -542,3 +532,36 @@
         </footer>
 
         <script>
+            const text = {
+                az: ["Texniki xidmət", "Təcili yardım üçün:"],
+                en: ["Maintenance", "For urgent help:"],
+                ru: ["Технические работы", "Для срочной помощи:"],
+            };
+            const status = document.getElementById("nav-status");
+            const contact = document.getElementById("footer-contact").firstChild;
+
+            function show(lang) {
+                document.documentElement.lang = lang;
+                document.querySelectorAll(".lang-btn").forEach((btn) => {
+                    const on = btn.dataset.lang === lang;
+                    btn.classList.toggle("active", on);
+                    btn.setAttribute("aria-selected", String(on));
+                });
+                document.querySelectorAll(".lang-panel").forEach((panel) => {
+                    const on = panel.id === "panel-" + lang;
+                    panel.classList.toggle("active", on);
+                    panel.hidden = !on;
+                });
+                status.textContent = text[lang][0];
+                contact.textContent = text[lang][1] + " ";
+            }
+
+            document.querySelectorAll(".lang-btn").forEach((btn) => {
+                btn.addEventListener("click", () => show(btn.dataset.lang));
+            });
+            // codeany.org/en/... and /ru/... open in the language of the address.
+            const fromPath = location.pathname.split("/")[1];
+            show(text[fromPath] ? fromPath : "az");
+        </script>
+    </body>
+</html>
